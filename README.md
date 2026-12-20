@@ -216,7 +216,15 @@ package:sg.mediacorp.android
 ## Turn off tracking
 
 ```bash
-for p in com.miui.tv.analytics com.xiaomi.mitv.updateservice com.google.android.tvrecommendations com.google.android.youtube.tv.recommendations com.google.android.videos; do adb shell pm disable-user --user 0 $p; done
+for p in \
+  com.miui.tv.analytics \
+  com.xiaomi.mitv.updateservice \
+  com.google.android.tvrecommendations \
+  com.google.android.youtube.tv.recommendations \
+  com.google.android.videos
+do
+  adb shell pm disable-user --user 0 "$p"
+done
 ```
 
 Apps are not uninstalled but only hidden.
@@ -224,13 +232,34 @@ Apps are not uninstalled but only hidden.
 ## Remove cruft:
 
 ```bash
-for p in com.xiaomi.statistic com.mitv.tvhome.michannel com.mitv.tvhome.mitvplus com.xm.webcontent com.xiaomi.amazon.alexa com.google.android.leanbacklauncher com.google.android.leanbacklauncher.recommendations com.google.android.play.games com.google.android.feedback com.google.android.tv.bugreportsender fusion.android.tv.demo; do adb shell pm disable-user --user 0 $p; done
+for p in \
+  com.xiaomi.statistic \
+  com.mitv.tvhome.michannel \
+  com.mitv.tvhome.mitvplus \
+  com.xm.webcontent \
+  com.xiaomi.amazon.alexa \
+  com.google.android.leanbacklauncher \
+  com.google.android.leanbacklauncher.recommendations \
+  com.google.android.play.games \
+  com.google.android.feedback \
+  com.google.android.tv.bugreportsender \
+  fusion.android.tv.demo
+do
+  adb shell pm disable-user --user 0 "$p"
+done
 ```
 
 ## Add pacakges that might have been removed by accident
 
 ```bash
-for p in com.spotify.tv.android com.google.android.youtube.tvmusic com.hbo.asia.androidtv ; do adb shell cmd package install-existing $p ; adb shell pm enable --user 0 $p ; done
+for p in \
+  com.spotify.tv.android \
+  com.google.android.youtube.tvmusic \
+  com.hbo.asia.androidtv
+do
+  adb shell cmd package install-existing "$p"
+  adb shell pm enable --user 0 "$p"
+done
 ```
 
 ## Currently installed packages
