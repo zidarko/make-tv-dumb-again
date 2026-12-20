@@ -249,7 +249,7 @@ do
 done
 ```
 
-## Add pacakges that might have been removed by accident
+## Add packages that might have been removed by accident
 
 ```bash
 for p in \
@@ -392,7 +392,7 @@ package:mitv.service
 package:sg.mediacorp.android
 ```
 
-## Adjsut the UI for better responsivness
+## Adjust the UI for better responsiveness
 
 - Set the window, transition and animator scales to off, which makes the interface feel faster.
 - Limit background processes "at most 2 processes".
