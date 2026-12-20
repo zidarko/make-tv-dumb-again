@@ -365,8 +365,8 @@ package:sg.mediacorp.android
 
 ## Adjsut the UI for better responsivness
 
-- Set the window, transition and animator scales to 0.5x or off, which makes the interface feel faster.
-- Limit background processes (for example, to "at most 2 processes") to 2.
+- Set the window, transition and animator scales to off, which makes the interface feel faster.
+- Limit background processes "at most 2 processes".
 
 ## Using the scripts
 
