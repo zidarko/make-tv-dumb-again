@@ -495,3 +495,46 @@ block per device for the TV:
 - **Privacy:** turn off Usage & diagnostics, and opt out of ad personalization under Ads.
 - Turn off any Xiaomi "user experience program" or viewing-information option your menu has.
 - **Channels:** turn off HbbTV if you don't use broadcast TV.
+
+## Planned: a minimal launcher of our own
+
+Not started. Parked until someone is home and can live with it for a week before trusting it.
+The idea came from [cleanyourtv's PROMPT.md](https://github.com/Gathin23/cleanyourtv/blob/main/PROMPT.md),
+which builds a small Apple TV-style launcher.
+
+### Why
+
+The stock launcher (`com.google.android.tvlauncher`) is the biggest process on the TV at about 149 MB,
+shows only one row of favourites, and fills the rest with recommendations.
+
+### Specs
+
+- **Layout:** two rows of apps, close to the tvOS home screen. Optionally list every installed app below,
+  so a new streaming app shows up without editing the launcher.
+- **Light:** a fraction of the stock launcher's RAM. No recommendations, no network calls, no background services.
+- **Settings tile:** opens the normal Android TV settings, which must stay reachable.
+- **Just works:** nobody may be around to fix it, so it must survive reboots and never leave the TV without a Home screen.
+- **Remote:** Netflix, Prime Video and Google Assistant buttons are handled by the system and work with any launcher.
+  Home opens the default home app, so it would open this one. Back is handled by each app. Exit varies by brand and needs testing.
+
+### Considerations
+
+- On Google TV the stock launcher also handles some setup and input screens, and may still answer the
+  app, Input and Settings buttons after it's disabled.
+- Keep `com.google.android.tungsten.setupwraith` enabled. It can take over Home after the stock launcher is disabled,
+  and disabling it can delete the Wi-Fi network saved during setup, which drops the TV off Wi-Fi and ADB.
+- Other people report black Home screens and boot loops after swapping launchers. Make one change per reboot.
+- Never open factory menu apps such as `mediatek.factorymenu.ui`, even to look. Use `dumpsys package <name>` to inspect one.
+- Android 11+ needs a `<queries>` entry for `android.intent.category.LEANBACK_LAUNCHER`, or the app list comes up empty.
+  Use an opaque theme, or the TV app can keep running under Home.
+- **Safety net:** reach the TV over ADB from the NAS at home (through Tailscale), so the stock launcher can be
+  turned back on remotely if the new one breaks.
+
+### Plan
+
+1. Write a small native Android TV app in a `launcher/` folder in this repo and build a debug APK.
+2. Install it with `adb install <apk>` and set it as Home with `adb shell cmd package set-home-activity <component>`.
+   Confirm with `adb shell dumpsys activity activities | grep mFocusedApp`, because some builds report success without changing anything.
+3. Disable the stock launcher, never uninstall it: `adb shell pm disable-user --user 0 com.google.android.tvlauncher`.
+4. Test for about a week: every remote button, HDMI inputs, settings, voice, casting, each streaming app, and a few cold reboots.
+5. To undo at any point: `adb shell pm enable --user 0 com.google.android.tvlauncher`.
