@@ -1,3 +1,363 @@
 # Make TV Dumb Again
 
+## Tested on Xiaomi TV:
+
+- model: MiTV-MOOQ1
+- version: ATVE 17.0.5
+
+## Enable Developer mode
+
+Press the build number 7 times to unlock the Developer menu.
+
+## Install Android platform tools
+
+```bash
+ brew install --cask android-platform-tools
+```
+
+## Connect to the TV
+
+```bash
+adb connect 192.168.1.33:5555
+```
+
+## List running applications
+
+```bash
+adb shell dumpsys meminfo | head -50
+Applications Memory Usage (in Kilobytes):
+Uptime: 39143363 Realtime: 186905627
+
+Total PSS by process:
+    121,974K: com.netflix.ninja (pid 20822 / activities)
+    117,806K: com.google.android.tvlauncher (pid 20372 / activities)
+     94,457K: com.google.android.youtube.tv (pid 12469)
+     91,212K: com.google.android.gms (pid 13211)
+     83,736K: com.spotify.tv.android (pid 14197)
+     73,793K: system (pid 3371)
+     71,762K: com.google.android.katniss:search (pid 24038)
+     70,723K: com.android.vending (pid 23618)
+     61,062K: com.android.tv.settings (pid 4122)
+     55,328K: com.google.android.katniss:interactor (pid 30739)
+     48,758K: com.mitv.tvhome.atv (pid 24059)
+     44,715K: com.xiaomi.mitv.updateservice (pid 31025)
+     34,439K: com.google.android.videos (pid 24142)
+     33,084K: xiaomi.tvservice (pid 4437)
+     30,875K: com.android.systemui (pid 3771)
+     27,175K: com.google.android.packageinstaller (pid 24590)
+     25,617K: com.android.vending:background (pid 24357)
+     22,508K: dtv_svc (pid 3212)
+     20,258K: com.google.android.inputmethod.latin (pid 30255)
+     19,287K: com.google.android.tvrecommendations (pid 14602)
+     16,075K: com.google.android.apps.mediashell (pid 5402)
+     15,076K: com.miui.tv.analytics (pid 29760)
+     13,592K: surfaceflinger (pid 2753)
+     11,586K: com.google.android.tungsten.setupwraith (pid 23871)
+     10,831K: com.mediatek.tv.agent (pid 3829)
+     10,489K: com.google.android.permissioncontroller (pid 24475)
+      9,646K: com.xiaomi.android.tvsetup.partnercustomizer (pid 4453)
+      9,582K: com.android.bluetooth (pid 3751)
+      9,343K: com.xiaomi.mitv.smartshare (pid 23254)
+      9,338K: com.google.android.youtube.tv.recommendations (pid 22533)
+      8,306K: com.mitv.milinkservice (pid 7595)
+      8,267K: com.google.android.tv.remote.service (pid 29990)
+      8,018K: com.mediatek.wwtv.tvcenter (pid 6100)
+      7,140K: android.hardware.graphics.composer@2.2-service (pid 2730)
+      6,801K: android.process.media (pid 24694)
+      6,694K: com.mediatek.tv.service (pid 4478)
+      5,933K: com.android.providers.tv (pid 23107)
+      5,815K: audioserver (pid 2750)
+      5,787K: com.google.process.gservices (pid 23693)
+      5,769K: com.google.process.gapps (pid 24296)
+      5,689K: com.android.settings.intelligence (pid 23828)
+      5,141K: media.codec (pid 2867)
+      4,920K: com.android.keychain (pid 24639)
+      4,708K: media.extractor (pid 2860)
+      4,555K: logd (pid 2394)
+      4,275K: com.mediatek.tvinput (pid 4414)
+```
+
+## List of installed packages
+
+```bash
+package:android
+package:android.auto_generated_rro_product__
+package:android.auto_generated_rro_vendor__
+package:android.autoinstalls.config.xiaomi.amelie
+package:com.amazon.amazonvideo.livingroom
+package:com.android.backupconfirm
+package:com.android.bluetooth
+package:com.android.bluetooth.auto_generated_rro_product__
+package:com.android.bluetooth.auto_generated_rro_vendor__
+package:com.android.captiveportallogin
+package:com.android.certinstaller
+package:com.android.companiondevicemanager
+package:com.android.cts.ctsshim
+package:com.android.cts.priv.ctsshim
+package:com.android.deskclock
+package:com.android.dreams.basic
+package:com.android.dynsystem
+package:com.android.externalstorage
+package:com.android.htmlviewer
+package:com.android.inputdevices
+package:com.android.keychain
+package:com.android.localtransport
+package:com.android.location.fused
+package:com.android.modulemetadata
+package:com.android.networkstack.inprocess
+package:com.android.networkstack.permissionconfig
+package:com.android.pacprocessor
+package:com.android.printspooler
+package:com.android.providers.calendar
+package:com.android.providers.contacts
+package:com.android.providers.contacts.auto_generated_rro_product__
+package:com.android.providers.downloads
+package:com.android.providers.media
+package:com.android.providers.settings
+package:com.android.providers.settings.auto_generated_rro_product__
+package:com.android.providers.settings.auto_generated_rro_vendor__
+package:com.android.providers.tv
+package:com.android.providers.userdictionary
+package:com.android.proxyhandler
+package:com.android.se
+package:com.android.settings.intelligence
+package:com.android.sharedstoragebackup
+package:com.android.shell
+package:com.android.statementservice
+package:com.android.systemui
+package:com.android.tv.settings
+package:com.android.vending
+package:com.android.vpndialogs
+package:com.android.wallpaperbackup
+package:com.apple.atve.androidtv.appletv
+package:com.disney.disneyplus
+package:com.duokan.factorytest
+package:com.google.android.apps.mediashell
+package:com.google.android.backdrop
+package:com.google.android.boot.appsplashscreen
+package:com.google.android.ext.services
+package:com.google.android.ext.shared
+package:com.google.android.feedback
+package:com.google.android.gms
+package:com.google.android.gsf
+package:com.google.android.inputmethod.latin
+package:com.google.android.katniss
+package:com.google.android.leanbacklauncher
+package:com.google.android.leanbacklauncher.recommendations
+package:com.google.android.marvin.talkback
+package:com.google.android.onetimeinitializer
+package:com.google.android.packageinstaller
+package:com.google.android.partnersetup
+package:com.google.android.permissioncontroller
+package:com.google.android.play.games
+package:com.google.android.sss.authbridge
+package:com.google.android.syncadapters.calendar
+package:com.google.android.syncadapters.contacts
+package:com.google.android.tts
+package:com.google.android.tungsten.setupwraith
+package:com.google.android.tv.bugreportsender
+package:com.google.android.tv.frameworkpackagestubs
+package:com.google.android.tv.remote.service
+package:com.google.android.tvlauncher
+package:com.google.android.tvrecommendations
+package:com.google.android.videos
+package:com.google.android.webview
+package:com.google.android.youtube.tv
+package:com.google.android.youtube.tvkids
+package:com.google.android.youtube.tvmusic
+package:com.hbo.asia.androidtv
+package:com.mediatek.hotkey.dispatcher
+package:com.mediatek.network
+package:com.mediatek.tv.agent
+package:com.mediatek.tv.factory
+package:com.mediatek.tv.service
+package:com.mediatek.tvinput
+package:com.mediatek.wwtv.setupwizard
+package:com.mediatek.wwtv.tvcenter
+package:com.mediatek.wwtv.webview
+package:com.mitv.dream
+package:com.mitv.gallery
+package:com.mitv.milinkservice
+package:com.mitv.tvhome.atv
+package:com.mitv.tvhome.michannel
+package:com.mitv.tvhome.mitvplus
+package:com.mitv.tvlock
+package:com.mitv.videoplayer
+package:com.miui.tv.analytics
+package:com.mstar.android.tv.disclaimercustomization
+package:com.netflix.ninja
+package:com.spotify.tv.android
+package:com.xiaomi.amazon.alexa
+package:com.xiaomi.android.tvsetup.partnercustomizer
+package:com.xiaomi.floatingframe
+package:com.xiaomi.mimusic2
+package:com.xiaomi.mitv.mediaexplorer
+package:com.xiaomi.mitv.res
+package:com.xiaomi.mitv.smartshare
+package:com.xiaomi.mitv.tvmanager
+package:com.xiaomi.mitv.updateservice
+package:com.xiaomi.statistic
+package:com.xiaomi.wfdsinkhelperservice
+package:com.xiaomo.tv.milegal
+package:com.xm.webcontent
+package:fusion.android.tv.demo
+package:mediatek.factorymenu.ui
+package:mitv.service
+package:sg.mediacorp.android
+```
+
+## Turn off tracking
+
+```bash
+for p in com.miui.tv.analytics com.xiaomi.mitv.updateservice com.google.android.tvrecommendations com.google.android.youtube.tv.recommendations com.google.android.videos; do adb shell pm disable-user --user 0 $p; done
+```
+
+Apps are not uninstalled but only hidden.
+
+## Remove cruft:
+
+```bash
+for p in com.xiaomi.statistic com.mitv.tvhome.michannel com.mitv.tvhome.mitvplus com.xm.webcontent com.xiaomi.amazon.alexa com.google.android.leanbacklauncher com.google.android.leanbacklauncher.recommendations com.google.android.play.games com.google.android.feedback com.google.android.tv.bugreportsender fusion.android.tv.demo; do adb shell pm disable-user --user 0 $p; done
+```
+
+## Add pacakges that might have been removed by accident
+
+```bash
+for p in com.spotify.tv.android com.google.android.youtube.tvmusic com.hbo.asia.androidtv ; do adb shell cmd package install-existing $p ; adb shell pm enable --user 0 $p ; done
+```
+
+## Currently installed packages
+
+```bash
+>  adb shell pm list packages | sort
+package:android
+package:android.auto_generated_rro_product__
+package:android.auto_generated_rro_vendor__
+package:android.autoinstalls.config.xiaomi.amelie
+package:com.amazon.amazonvideo.livingroom
+package:com.android.backupconfirm
+package:com.android.bluetooth
+package:com.android.bluetooth.auto_generated_rro_product__
+package:com.android.bluetooth.auto_generated_rro_vendor__
+package:com.android.captiveportallogin
+package:com.android.certinstaller
+package:com.android.companiondevicemanager
+package:com.android.cts.ctsshim
+package:com.android.cts.priv.ctsshim
+package:com.android.deskclock
+package:com.android.dreams.basic
+package:com.android.dynsystem
+package:com.android.externalstorage
+package:com.android.htmlviewer
+package:com.android.inputdevices
+package:com.android.keychain
+package:com.android.localtransport
+package:com.android.location.fused
+package:com.android.modulemetadata
+package:com.android.networkstack.inprocess
+package:com.android.networkstack.permissionconfig
+package:com.android.pacprocessor
+package:com.android.printspooler
+package:com.android.providers.calendar
+package:com.android.providers.contacts
+package:com.android.providers.contacts.auto_generated_rro_product__
+package:com.android.providers.downloads
+package:com.android.providers.media
+package:com.android.providers.settings
+package:com.android.providers.settings.auto_generated_rro_product__
+package:com.android.providers.settings.auto_generated_rro_vendor__
+package:com.android.providers.tv
+package:com.android.providers.userdictionary
+package:com.android.proxyhandler
+package:com.android.se
+package:com.android.settings.intelligence
+package:com.android.sharedstoragebackup
+package:com.android.shell
+package:com.android.statementservice
+package:com.android.systemui
+package:com.android.tv.settings
+package:com.android.vending
+package:com.android.vpndialogs
+package:com.android.wallpaperbackup
+package:com.apple.atve.androidtv.appletv
+package:com.disney.disneyplus
+package:com.duokan.factorytest
+package:com.google.android.apps.mediashell
+package:com.google.android.backdrop
+package:com.google.android.boot.appsplashscreen
+package:com.google.android.ext.services
+package:com.google.android.ext.shared
+package:com.google.android.feedback
+package:com.google.android.gms
+package:com.google.android.gsf
+package:com.google.android.inputmethod.latin
+package:com.google.android.katniss
+package:com.google.android.leanbacklauncher
+package:com.google.android.leanbacklauncher.recommendations
+package:com.google.android.marvin.talkback
+package:com.google.android.onetimeinitializer
+package:com.google.android.packageinstaller
+package:com.google.android.partnersetup
+package:com.google.android.permissioncontroller
+package:com.google.android.play.games
+package:com.google.android.sss.authbridge
+package:com.google.android.syncadapters.calendar
+package:com.google.android.syncadapters.contacts
+package:com.google.android.tts
+package:com.google.android.tungsten.setupwraith
+package:com.google.android.tv.bugreportsender
+package:com.google.android.tv.frameworkpackagestubs
+package:com.google.android.tv.remote.service
+package:com.google.android.tvlauncher
+package:com.google.android.tvrecommendations
+package:com.google.android.videos
+package:com.google.android.webview
+package:com.google.android.youtube.tv
+package:com.google.android.youtube.tvkids
+package:com.google.android.youtube.tvmusic
+package:com.hbo.asia.androidtv
+package:com.mediatek.hotkey.dispatcher
+package:com.mediatek.network
+package:com.mediatek.tv.agent
+package:com.mediatek.tv.factory
+package:com.mediatek.tv.service
+package:com.mediatek.tvinput
+package:com.mediatek.wwtv.setupwizard
+package:com.mediatek.wwtv.tvcenter
+package:com.mediatek.wwtv.webview
+package:com.mitv.dream
+package:com.mitv.gallery
+package:com.mitv.milinkservice
+package:com.mitv.tvhome.atv
+package:com.mitv.tvhome.michannel
+package:com.mitv.tvhome.mitvplus
+package:com.mitv.tvlock
+package:com.mitv.videoplayer
+package:com.miui.tv.analytics
+package:com.mstar.android.tv.disclaimercustomization
+package:com.netflix.ninja
+package:com.spotify.tv.android
+package:com.xiaomi.amazon.alexa
+package:com.xiaomi.android.tvsetup.partnercustomizer
+package:com.xiaomi.floatingframe
+package:com.xiaomi.mimusic2
+package:com.xiaomi.mitv.mediaexplorer
+package:com.xiaomi.mitv.res
+package:com.xiaomi.mitv.smartshare
+package:com.xiaomi.mitv.tvmanager
+package:com.xiaomi.mitv.updateservice
+package:com.xiaomi.statistic
+package:com.xiaomi.wfdsinkhelperservice
+package:com.xiaomo.tv.milegal
+package:com.xm.webcontent
+package:fusion.android.tv.demo
+package:mediatek.factorymenu.ui
+package:mitv.service
+package:sg.mediacorp.android
+```
+
+## Adjsut the UI for better responsivness
+
+- Set the window, transition and animator scales to 0.5x or off, which makes the interface feel faster.
+- Limit background processes (for example, to "at most 2 processes") to 2.
 
