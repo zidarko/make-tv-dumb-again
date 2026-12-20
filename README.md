@@ -8,6 +8,8 @@
    Check your own list with `adb shell pm list packages | sort` before disabling anything.
 3. Keep monitoring the TV's outgoing traffic, and block more domains if needed.
 
+## About
+
 Notes and scripts for trimming the preinstalled apps on a Xiaomi Mi TV Q1 75" (Android TV) over ADB.
 The TV has only 2 GB of RAM and Xiaomi no longer updates it, so the background services it ships with
 (analytics, update checks, recommendation rows, casting, voice) cost real memory and send usage data home.
