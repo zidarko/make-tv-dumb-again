@@ -1,0 +1,32 @@
+# Packages disabled on the Mi TV Q1 75" (MiTV-MOOQ1, ATVE 17.0.5).
+# One package per line. Anything after # is a comment.
+# Apply with: scripts/disable.sh packages/disabled.txt
+
+# --- Tracking and updates ---
+com.miui.tv.analytics                 # Xiaomi usage analytics
+com.xiaomi.statistic                  # more Xiaomi usage statistics
+com.xiaomi.mitv.updateservice         # update checker (~45 MB), Xiaomi no longer ships updates
+com.google.android.feedback           # Google feedback reporter
+com.google.android.tv.bugreportsender # Google bug report sender
+
+# --- Recommendations and content rows ---
+com.google.android.tvrecommendations  # recommendation rows on the home screen
+com.mitv.tvhome.michannel             # Xiaomi channel rows
+com.mitv.tvhome.mitvplus              # Xiaomi content rows / "Mi TV+"
+com.xm.webcontent                     # Xiaomi web content
+
+# --- Unused apps ---
+com.google.android.videos             # Google TV movie store
+com.google.android.play.games         # Play Games
+com.google.android.leanbacklauncher   # old launcher, replaced by com.google.android.tvlauncher
+com.google.android.leanbacklauncher.recommendations
+com.xiaomi.amazon.alexa               # Alexa
+fusion.android.tv.demo                # shop demo mode
+
+# --- Xiaomi media and casting ---
+com.xiaomi.mimusic2                   # music player
+com.mitv.gallery                      # photo gallery
+com.mitv.videoplayer                  # local video player (keep if you play files from USB)
+com.xiaomi.mitv.mediaexplorer         # file browser (keep if you play files from USB)
+com.xiaomi.mitv.smartshare            # Xiaomi casting
+com.xiaomi.wfdsinkhelperservice       # Miracast receiver

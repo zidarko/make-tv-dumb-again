@@ -1,0 +1,5 @@
+# Apps that were disabled by mistake and brought back because they're in use.
+# Restore with: scripts/restore.sh packages/keep.txt
+com.spotify.tv.android                # Spotify
+com.google.android.youtube.tvmusic    # YouTube Music
+com.hbo.asia.androidtv                # HBO GO (Asia; the package name differs by region)

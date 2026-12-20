@@ -1,5 +1,12 @@
 # Make TV Dumb Again
 
+Notes and scripts for trimming the preinstalled apps on a Xiaomi Mi TV Q1 75" (Android TV) over ADB.
+The TV has only 2 GB of RAM and Xiaomi no longer updates it, so the background services it ships with
+(analytics, update checks, recommendation rows, casting, voice) cost real memory and send usage data home.
+Nothing here roots the TV: apps are disabled or removed for the user profile only, and everything can be undone.
+
+Quick start: see [Using the scripts](#using-the-scripts) at the bottom. The package lists are in [`packages/`](packages/).
+
 ## Tested on Xiaomi TV:
 
 - model: MiTV-MOOQ1
@@ -361,3 +368,91 @@ package:sg.mediacorp.android
 - Set the window, transition and animator scales to 0.5x or off, which makes the interface feel faster.
 - Limit background processes (for example, to "at most 2 processes") to 2.
 
+## Using the scripts
+
+The steps above as repeatable scripts. They read a plain-text list of package names (one per line, `#` starts a comment)
+and always skip anything on [`packages/do-not-touch.txt`](packages/do-not-touch.txt).
+
+```bash
+adb connect <tv-ip>:5555                                  # accept the prompt on the TV the first time
+scripts/disable.sh -n packages/disabled.txt               # dry run: show what would happen
+scripts/disable.sh packages/disabled.txt                  # disable everything on the list
+scripts/restore.sh packages/keep.txt                      # bring back apps that were turned off by mistake
+adb shell pm list packages -d                             # what's disabled now
+adb shell pm list packages -e | sort                      # what's enabled now
+```
+
+With more than one ADB device connected, set `ADB_SERIAL=<tv-ip>:5555` before running a script.
+
+| File | What's in it |
+| --- | --- |
+| [`packages/disabled.txt`](packages/disabled.txt) | The 21 packages disabled on this TV, grouped and commented |
+| [`packages/keep.txt`](packages/keep.txt) | Apps brought back after being disabled (Spotify, YouTube Music, HBO) |
+| [`packages/undecided.txt`](packages/undecided.txt) | Candidates not disabled yet, each with what you lose |
+| [`packages/do-not-touch.txt`](packages/do-not-touch.txt) | Packages and name patterns the scripts refuse to touch |
+
+## Disable first, uninstall later
+
+1. Disable with `pm disable-user --user 0 <package>` and live with it for a few days.
+2. Once you're sure you don't miss an app, remove it for user 0: `scripts/disable.sh -u <list>`,
+   which runs `pm uninstall -k --user 0 <package>`.
+
+Neither frees storage, because the APKs live in the read-only system partition. Both free the same RAM.
+Disabled apps are easier to keep track of, since `pm list packages -d` lists them.
+
+## How to undo
+
+- **One app:** `adb shell cmd package install-existing <package>` then `adb shell pm enable --user 0 <package>`.
+  This works whether the app was disabled or uninstalled, and does no harm if it's already there.
+- **A list:** `scripts/restore.sh <list>`.
+- **Everything:** a factory reset brings back every preinstalled app.
+
+## Risks
+
+- Disabling the wrong system package can leave the TV without a home screen, remote buttons or HDMI inputs.
+  Stick to the lists here, change one thing at a time, and reboot (`adb reboot`) to check the TV still behaves.
+- If the home screen disappears, ADB usually still works over the network: restore the last package you disabled.
+- Package names vary by region and firmware. Check yours with `adb shell pm list packages | sort` before running a list.
+- ADB over the network stays open while Developer options has network/USB debugging on. Turn it off when you're done.
+
+## Find the package behind an app
+
+Open the app on the TV, then run:
+
+```bash
+adb shell dumpsys window | grep mCurrentFocus
+```
+
+It prints the package in the foreground. To find an app by name among installed and uninstalled packages:
+
+```bash
+adb shell pm list packages -u | grep -i <name>
+```
+
+## Results
+
+After disabling the 21 packages, `dumpsys meminfo` no longer lists the Xiaomi analytics, update service,
+Google recommendations and movie store, or voice search's separate search process: roughly 230 MB that used to stay resident.
+
+- `com.google.android.youtube.tv.recommendations` isn't a package of its own (it's a process inside YouTube),
+  so disabling it in the loop above fails harmlessly.
+- `hbbtv_content_shell` and `wpf_browser` are HbbTV, the interactive layer for broadcast TV. They're native processes,
+  so ADB can't disable them. Turn HbbTV off in the TV's channel settings if you don't watch antenna or cable channels.
+- PatchWall (`com.mitv.tvhome.atv`) didn't show up as running while still enabled, so it may only start when its home screen opens.
+
+## Blocking tracking on the network
+
+Disabling apps stops most of it, and a network-level block catches the rest. On a Firewalla (or Pi-hole, AdGuard Home, etc.),
+block per device for the TV:
+
+- Xiaomi's tracking and ad domains stopped appearing after the analytics and statistic packages were disabled. Keep the block anyway.
+- `sessions.bugsnag.com` and `firebase-settings.crashlytics.com`: crash reporting, nothing breaks without them.
+- `app-measurement.com`: Google Firebase analytics inside streaming apps.
+- `sg.tv.global.mi.com`: frequent Xiaomi traffic, probably PatchWall fetching content. Watch whether it stops once PatchWall is off; block it if not.
+- Leave Google's connectivity checks, `mtalk` and the Play APIs alone, or the system and push notifications break.
+
+## TV settings worth changing
+
+- **Privacy:** turn off Usage & diagnostics, and opt out of ad personalization under Ads.
+- Turn off any Xiaomi "user experience program" or viewing-information option your menu has.
+- **Channels:** turn off HbbTV if you don't use broadcast TV.

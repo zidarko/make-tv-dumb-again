@@ -1,0 +1,18 @@
+# Candidates that haven't been disabled yet. Each one costs a feature,
+# so read the note before adding it to disabled.txt.
+
+com.mitv.tvhome.atv                   # PatchWall, Xiaomi's home screen. Test the remote's buttons and HDMI inputs afterwards.
+com.mitv.dream                        # Xiaomi screensaver / Mi Wallpaper (unconfirmed)
+com.mitv.milinkservice                # Xiaomi casting service
+com.xiaomi.floatingframe              # Xiaomi floating window overlay. Test like PatchWall.
+com.google.android.katniss            # Google voice search (~130 MB). Kills the remote's mic button.
+com.google.android.apps.mediashell    # Chromecast built-in. Only if you never cast.
+com.google.android.marvin.talkback    # TalkBack screen reader. Only if nobody needs it.
+com.google.android.backdrop           # Google ambient mode / photo frame screensaver
+
+# Streaming apps: disable the ones you don't watch.
+com.amazon.amazonvideo.livingroom     # Prime Video
+com.disney.disneyplus                 # Disney+
+com.google.android.youtube.tvkids     # YouTube Kids
+sg.mediacorp.android                  # meWATCH (Singapore)
+com.apple.atve.androidtv.appletv      # Apple TV app

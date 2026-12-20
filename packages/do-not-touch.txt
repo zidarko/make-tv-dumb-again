@@ -1,0 +1,35 @@
+# Never disable or uninstall these. The scripts refuse any package listed here,
+# and any package matching the patterns at the bottom.
+# Breaking one of these can leave the TV without a home screen, remote, inputs or setup.
+
+android
+com.android.systemui
+com.android.tv.settings
+com.android.vending                   # Play Store
+com.android.bluetooth                 # the remote may pair over Bluetooth
+com.android.providers.tv
+com.google.android.tvlauncher         # the current home screen
+com.google.android.gms                # Google Play services
+com.google.android.gsf
+com.google.android.webview
+com.google.android.inputmethod.latin  # on-screen keyboard
+com.google.android.tv.remote.service
+com.google.android.tungsten.setupwraith
+com.google.android.syncadapters.calendar
+com.google.android.syncadapters.contacts
+com.google.android.permissioncontroller
+com.google.android.packageinstaller
+mitv.service
+com.xiaomi.mitv.tvmanager
+com.xiaomi.mitv.res
+com.mediatek.hotkey.dispatcher        # the remote's buttons
+com.mediatek.wwtv.tvcenter            # HDMI inputs and the tuner
+com.mitv.tvlock                       # parental lock
+com.xiaomo.tv.milegal                 # legal notices, idle in the background
+
+# Patterns: anything whose name contains one of these words.
+pattern:mediatek
+pattern:mstar
+pattern:tvservice
+pattern:factory
+pattern:setup
