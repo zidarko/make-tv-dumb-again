@@ -7,7 +7,7 @@ Nothing here roots the TV: apps are disabled or removed for the user profile onl
 
 Quick start: see [Using the scripts](#using-the-scripts) at the bottom. The package lists are in [`packages/`](packages/).
 
-## Tested on Xiaomi TV:
+## Tested on Xiaomi TV
 
 - model: MiTV-MOOQ1
 - version: ATVE 17.0.5
@@ -229,7 +229,7 @@ done
 
 Apps are not uninstalled but only hidden.
 
-## Remove cruft:
+## Remove cruft
 
 ```bash
 for p in \
