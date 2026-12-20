@@ -1,5 +1,13 @@
 # Make TV Dumb Again
 
+## Disclaimer
+
+1. These instructions are provided as is, with no warranty. Use them at your own risk.
+   Everything here can be undone, and a factory reset restores every preinstalled app.
+2. The same approach may work on other Android TVs, but package names differ between brands and models.
+   Check your own list with `adb shell pm list packages | sort` before disabling anything.
+3. Keep monitoring the TV's outgoing traffic, and block more domains if needed.
+
 Notes and scripts for trimming the preinstalled apps on a Xiaomi Mi TV Q1 75" (Android TV) over ADB.
 The TV has only 2 GB of RAM and Xiaomi no longer updates it, so the background services it ships with
 (analytics, update checks, recommendation rows, casting, voice) cost real memory and send usage data home.
