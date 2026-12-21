@@ -1,0 +1,37 @@
+# Never disable or uninstall these. The scripts refuse any package listed here,
+# and any package matching the patterns at the bottom.
+# Note: unlike the Xiaomi list, there's no blanket "mediatek" pattern, because a few
+# MediaTek packages here (retaildemo, miracast) are safe to disable.
+
+android
+com.android.systemui
+com.android.tv.settings
+com.android.vending                       # Play Store
+com.android.providers.tv
+com.google.android.apps.tv.launcherx      # the home screen
+com.google.android.gms                    # Google Play services
+com.google.android.gsf
+com.google.android.webview
+com.google.android.inputmethod.latin      # on-screen keyboard
+com.google.android.tungsten.setupwraith
+com.google.android.packageinstaller
+com.google.android.permissioncontroller
+com.google.android.tv.remote.service
+com.google.android.tv.googletvremotepairer
+com.mediatek.tis
+com.mediatek.tv.agent
+com.mediatek.tv.oneworld.tvcenter         # HDMI inputs and the tuner
+com.mediatek.network
+com.mediatek.tv.systemupdater             # firmware updates
+com.smartdevice.bleconnectservice         # likely the Bluetooth remote
+com.smartdevice.duplebluetooth            # likely the Bluetooth remote
+com.smartdevice.global.service
+com.smartdevice.leanbacklauncher.customizer
+com.netflix.ninja                         # the remote's Netflix button
+com.amazon.amazonvideo.livingroom         # the remote's Prime Video button
+
+# Patterns: anything whose name contains one of these.
+pattern:tvinput
+pattern:cltv
+pattern:overlay
+pattern:factory                           # e.g. com.smartdevice.factory: never even open it

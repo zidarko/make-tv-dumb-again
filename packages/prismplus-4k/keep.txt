@@ -1,0 +1,12 @@
+# Apps to keep. Nothing here was disabled; restore.sh can bring any of them back if one goes missing.
+# Restore with: scripts/restore.sh packages/prismplus-4k
+com.google.android.apps.mediashell        # Chromecast built-in
+com.mediatek.dialservice                  # DIAL, used when casting from phone apps
+com.apple.atve.androidtv.appletv          # Apple TV
+com.disney.disneyplus                     # Disney+
+com.wbd.stream                            # HBO Max
+com.netflix.ninja                         # Netflix (also backs the remote's Netflix button)
+com.netflix.tokenmanager                  # Netflix sign-in helper
+com.amazon.amazonvideo.livingroom         # Prime Video (also backs the remote's Prime Video button)
+com.google.android.youtube.tv             # YouTube
+com.google.android.youtube.tvmusic        # YouTube Music

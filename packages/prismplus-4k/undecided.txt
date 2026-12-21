@@ -1,0 +1,7 @@
+# Candidates that haven't been disabled yet. Each one costs a feature.
+com.google.android.katniss                # Google voice search. Kills the remote's mic button.
+com.android.hotwordenrollment.okgoogle    # "Ok Google" hotword
+com.android.hotwordenrollment.xgoogle     # "Ok Google" hotword
+com.google.android.apps.tv.dreamx         # ambient screensaver. Turn the screensaver off in settings first.
+com.smartdevice.aftersale                 # Skyworth after-sales service app, purpose unclear
+com.tianci.localmedia                     # USB media player. Keep if you play files from USB.

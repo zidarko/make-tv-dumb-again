@@ -1,0 +1,8 @@
+# Packages that were already disabled when the TV came from the factory.
+# For reference only: leave them as they are.
+com.cltv.hybrid
+com.cltv.mal
+com.sky.market
+com.mediatek.opapp
+com.mediatek.dtv.tvinput.isdbtuner
+com.mediatek.dtv.tvinput.atsctuner

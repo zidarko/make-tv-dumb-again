@@ -10,7 +10,8 @@
 
 ## About
 
-Notes and scripts for trimming the preinstalled apps on a Xiaomi Mi TV Q1 75" (Android TV) over ADB.
+Notes and scripts for trimming the preinstalled apps on a Xiaomi Mi TV Q1 75" (Android TV) over ADB,
+and since then on a Prism+ 4K Google TV as well (see [Prism+ 4K TV](#prism-4k-tv)).
 The TV has only 2 GB of RAM and Xiaomi no longer updates it, so the background services it ships with
 (analytics, update checks, recommendation rows, casting, voice) cost real memory and send usage data home.
 Nothing here roots the TV: apps are disabled or removed for the user profile only, and everything can be undone.
@@ -409,26 +410,34 @@ package:sg.mediacorp.android
 
 ## Using the scripts
 
-The steps above as repeatable scripts. They read a plain-text list of package names (one per line, `#` starts a comment)
-and always skip anything on [`packages/do-not-touch.txt`](packages/do-not-touch.txt).
+The steps above as repeatable scripts. Each TV has its own folder under [`packages/`](packages/) with plain-text lists
+of package names (one per line, `#` starts a comment). The scripts take a TV folder, or a single list file in one,
+and always skip anything on that TV's `do-not-touch.txt`.
 
 ```bash
 adb connect <tv-ip>:5555                                  # accept the prompt on the TV the first time
-scripts/disable.sh -n packages/disabled.txt               # dry run: show what would happen
-scripts/disable.sh packages/disabled.txt                  # disable everything on the list
-scripts/restore.sh packages/keep.txt                      # bring back apps that were turned off by mistake
+scripts/disable.sh -n packages/xiaomi-mitv-mooq1          # dry run: show what would happen
+scripts/disable.sh packages/xiaomi-mitv-mooq1             # disable everything in disabled.txt
+scripts/restore.sh packages/xiaomi-mitv-mooq1             # bring back everything in keep.txt
+scripts/restore.sh packages/xiaomi-mitv-mooq1/disabled.txt  # undo the whole debloat
 adb shell pm list packages -d                             # what's disabled now
 adb shell pm list packages -e | sort                      # what's enabled now
 ```
 
-With more than one ADB device connected, set `ADB_SERIAL=<tv-ip>:5555` before running a script.
+Run either script with no arguments to see the TVs in the repo. With more than one ADB device connected,
+set `ANDROID_SERIAL=<tv-ip>:<port>` before running a script.
 
-| File | What's in it |
+| TV | Folder |
 | --- | --- |
-| [`packages/disabled.txt`](packages/disabled.txt) | The 21 packages disabled on this TV, grouped and commented |
-| [`packages/keep.txt`](packages/keep.txt) | Apps brought back after being disabled (Spotify, YouTube Music, HBO) |
-| [`packages/undecided.txt`](packages/undecided.txt) | Candidates not disabled yet, each with what you lose |
-| [`packages/do-not-touch.txt`](packages/do-not-touch.txt) | Packages and name patterns the scripts refuse to touch |
+| Xiaomi Mi TV Q1 75" (MiTV-MOOQ1) | [`packages/xiaomi-mitv-mooq1`](packages/xiaomi-mitv-mooq1) |
+| Prism+ 4K Google TV | [`packages/prismplus-4k`](packages/prismplus-4k), see [Prism+ 4K TV](#prism-4k-tv) |
+
+| File in each folder | What's in it |
+| --- | --- |
+| `disabled.txt` | Packages disabled on that TV, grouped and commented |
+| `keep.txt` | Apps to keep, or brought back after being disabled |
+| `undecided.txt` | Candidates not disabled yet, each with what you lose |
+| `do-not-touch.txt` | Packages and name patterns the scripts refuse to touch |
 
 ## Disable first, uninstall later
 
@@ -538,3 +547,51 @@ shows only one row of favourites, and fills the rest with recommendations.
 3. Disable the stock launcher, never uninstall it: `adb shell pm disable-user --user 0 com.google.android.tvlauncher`.
 4. Test for about a week: every remote button, HDMI inputs, settings, voice, casting, each streaming app, and a few cold reboots.
 5. To undo at any point: `adb shell pm enable --user 0 com.google.android.tvlauncher`.
+
+## Prism+ 4K TV
+
+A second TV: "PrismPlus 4K TV" on Google TV, Android 14, with a MediaTek board. The `com.smartdevice.*` and
+`com.tianci.*` packages suggest Skyworth software under the Prism+ badge. The lists are in
+[`packages/prismplus-4k`](packages/prismplus-4k).
+
+### Connecting
+
+Network ADB on port 5555 was refused even with USB debugging on. This TV only offers Wireless debugging, which uses pairing:
+
+1. Put the TV on Wi-Fi. Wireless debugging switches itself back off while the TV is on Ethernet.
+2. In Developer options, turn on **Wireless debugging** and choose **Pair device with pairing code**.
+3. Pair, using the pairing port and code the TV shows:
+
+   ```bash
+   adb pair <tv-ip>:<pairing-port>
+   ```
+
+4. Connect to the port under **IP address & port**. It's neither 5555 nor the pairing port:
+
+   ```bash
+   adb connect <tv-ip>:<port>
+   export ANDROID_SERIAL=<tv-ip>:<port>   # if adb says "more than one device" (it lists the TV by IP and by mdns)
+   ```
+
+The port changes after a reboot or when the TV sleeps, and adb then says `device offline`. Pairing survives,
+so reconnect to the new port. `adb tcpip 5555` gives a fixed port until the next reboot. `adb mdns services` finds the current port.
+
+### What was disabled
+
+- **Batch 1:** store demo, Google feedback and feedback consent, Play Games, Ginga (Brazilian broadcast extras),
+  calendar sync, TalkBack, iQiyi, and a Russian keyboard that had no business being there.
+- **Batch 2:** screen mirroring from phones (Miracast and iCast), Daily Manage and its shortcut, Skyworth recommendations,
+  activation reporting, the e-manual, and MHEG (UK broadcast extras).
+- **Batch 3:** Daily Key (`com.smartdevice.myapp`).
+
+Chromecast stays (`mediashell` and `dialservice`), and so do the streaming apps in use: Apple TV, Disney+, HBO Max,
+Netflix, Prime Video, YouTube and YouTube Music. A few tuner and Skyworth packages came disabled from the factory;
+they're listed in [`factory-disabled.txt`](packages/prismplus-4k/factory-disabled.txt) and best left as they are.
+
+### Prism+ specifics
+
+- Keep `com.smartdevice.bleconnectservice` and `com.smartdevice.duplebluetooth`: they're most likely how the Bluetooth remote pairs.
+- Never open `com.smartdevice.factory`, even to look.
+- Netflix and Prime Video back the remote's dedicated buttons, so they're on the do-not-touch list.
+- To find the package behind an app on this Android version, open it and run
+  `adb shell dumpsys activity activities | grep topResumedActivity`. The package is the part before the `/`.

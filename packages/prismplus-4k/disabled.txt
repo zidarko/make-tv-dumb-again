@@ -1,0 +1,27 @@
+# Packages disabled on the Prism+ 4K Google TV ("PrismPlus 4K TV", Android 14, MediaTek board, Skyworth software).
+# One package per line. Anything after # is a comment.
+# Apply with: scripts/disable.sh packages/prismplus-4k
+
+# --- Batch 1 (confirmed with pm list packages -d) ---
+com.mediatek.tv.retaildemo                # store demo mode
+com.google.android.feedback               # Google feedback reporter
+com.android.tv.feedbackconsent            # feedback and usage report consent
+com.google.android.play.games             # Play Games
+tv.mopa.ginga                             # Brazilian broadcast extras (Ginga)
+com.google.android.syncadapters.calendar  # calendar sync, unused on a TV
+com.google.android.marvin.talkback        # TalkBack screen reader
+com.iqiyi.i18n.tv                         # iQiyi
+org.liskovsoft.androidtv.rukeyboard       # Russian keyboard, unexpected on a stock TV
+
+# --- Batch 2 ---
+com.smartdevice.dtv.icast                 # screen mirroring from phones (confirmed)
+com.smartdevice.dailymanage               # "Daily Manage" (confirmed)
+com.smartdevice.dailyshortcut             # Daily Manage shortcut (confirmed)
+com.smartdevice.recommendation            # home screen recommendations (confirmed)
+com.smartdevice.recordactivation          # activation and usage reporting (confirmed)
+com.Smartdevice.emanual                   # on-screen manual (confirmed)
+com.mediatek.miracast                     # Miracast screen mirroring (not yet confirmed in pm list packages -d)
+org.obs.mhegservice                       # UK broadcast extras, MHEG (not yet confirmed)
+
+# --- Batch 3 ---
+com.smartdevice.myapp                     # "Daily Key" (not yet confirmed)

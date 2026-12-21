@@ -1,6 +1,6 @@
 # Packages disabled on the Mi TV Q1 75" (MiTV-MOOQ1, ATVE 17.0.5).
 # One package per line. Anything after # is a comment.
-# Apply with: scripts/disable.sh packages/disabled.txt
+# Apply with: scripts/disable.sh packages/xiaomi-mitv-mooq1
 
 # --- Tracking and updates ---
 com.miui.tv.analytics                 # Xiaomi usage analytics
