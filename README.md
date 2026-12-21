@@ -39,6 +39,10 @@ Press the build number 7 times to unlock the Developer menu.
 adb connect 192.168.1.33:5555
 ```
 
+If `adb connect` is refused, put the TV on Wi-Fi instead of Ethernet. Some TVs only keep network or Wireless debugging
+switched on while they're on Wi-Fi: the Prism+ had to be moved to Wi-Fi before ADB would connect
+(see [Prism+ 4K TV](#prism-4k-tv)). You can go back to Ethernet once you're done.
+
 ## List running applications
 
 ```bash
@@ -408,6 +412,11 @@ package:sg.mediacorp.android
 - Set the window, transition and animator scales to off, which makes the interface feel faster.
 - Limit background processes "at most 2 processes".
 
+## Known issues
+
+- **Xiaomi status light:** while the TV is off, the status light keeps blinking white. The TV works normally otherwise.
+  The cause isn't known yet.
+
 ## Using the scripts
 
 The steps above as repeatable scripts. Each TV has its own folder under [`packages/`](packages/) with plain-text lists
@@ -558,7 +567,8 @@ A second TV: "PrismPlus 4K TV" on Google TV, Android 14, with a MediaTek board. 
 
 Network ADB on port 5555 was refused even with USB debugging on. This TV only offers Wireless debugging, which uses pairing:
 
-1. Put the TV on Wi-Fi. Wireless debugging switches itself back off while the TV is on Ethernet.
+1. Put the TV on Wi-Fi. Wireless debugging switches itself back off while the TV is on Ethernet,
+   so the whole debloat was done over Wi-Fi.
 2. In Developer options, turn on **Wireless debugging** and choose **Pair device with pairing code**.
 3. Pair, using the pairing port and code the TV shows:
 
