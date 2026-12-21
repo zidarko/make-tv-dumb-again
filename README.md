@@ -23,6 +23,18 @@ Quick start: see [Using the scripts](#using-the-scripts) at the bottom. The pack
 - model: MiTV-MOOQ1
 - version: ATVE 17.0.5
 
+```
+> for p in ro.product.manufacturer ro.product.model ro.product.device ro.build.version.release ro.build.version.sdk ro.build.version.security_patch ro.build.display.id ro.build.fingerprint; do echo "$p: $(adb shell getprop $p)"; done
+ro.product.manufacturer: Xiaomi
+ro.product.model: MiTV-MOOQ1
+ro.product.device: tarzan
+ro.build.version.release: 10
+ro.build.version.sdk: 29
+ro.build.version.security_patch: 2022-04-05
+ro.build.display.id: QTG3.200305.006.4322
+ro.build.fingerprint: Xiaomi/tarzan/tarzan:10/QTG3.200305.006/4322:user/release-keys
+```
+
 ## Enable Developer mode
 
 Press the build number 7 times to unlock the Developer menu.
