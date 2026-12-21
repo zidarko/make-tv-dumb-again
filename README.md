@@ -426,8 +426,8 @@ package:sg.mediacorp.android
 
 ## Known issues
 
-- **Xiaomi status light:** while the TV is off, the status light keeps blinking white. The TV works normally otherwise.
-  The cause isn't known yet.
+- **Xiaomi status light (solved):** after the debloat, the status light kept blinking white while the TV was off.
+  A reboot (`adb reboot`) or a power cycle fixes it, and the TV then turns off properly. Reboot once after disabling packages.
 
 ## Using the scripts
 
