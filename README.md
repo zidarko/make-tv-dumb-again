@@ -582,11 +582,13 @@ so reconnect to the new port. `adb tcpip 5555` gives a fixed port until the next
   calendar sync, TalkBack, iQiyi, and a Russian keyboard that had no business being there.
 - **Batch 2:** screen mirroring from phones (Miracast and iCast), Daily Manage and its shortcut, Skyworth recommendations,
   activation reporting, the e-manual, and MHEG (UK broadcast extras).
-- **Batch 3:** Daily Key (`com.smartdevice.myapp`).
 
 Chromecast stays (`mediashell` and `dialservice`), and so do the streaming apps in use: Apple TV, Disney+, HBO Max,
 Netflix, Prime Video, YouTube and YouTube Music. A few tuner and Skyworth packages came disabled from the factory;
 they're listed in [`factory-disabled.txt`](packages/prismplus-4k/factory-disabled.txt) and best left as they are.
+
+Daily Key (`com.smartdevice.myapp`) was still enabled after the disable command, so it stays installed,
+moved to the end of the app row. Uninstalling it for user 0 hasn't been tried.
 
 ### Prism+ specifics
 

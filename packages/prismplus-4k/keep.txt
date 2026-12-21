@@ -10,3 +10,4 @@ com.netflix.tokenmanager                  # Netflix sign-in helper
 com.amazon.amazonvideo.livingroom         # Prime Video (also backs the remote's Prime Video button)
 com.google.android.youtube.tv             # YouTube
 com.google.android.youtube.tvmusic        # YouTube Music
+com.smartdevice.myapp                     # "Daily Key": still enabled after the disable command; kept and moved to the end of the app row

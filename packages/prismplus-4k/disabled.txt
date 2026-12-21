@@ -13,15 +13,12 @@ com.google.android.marvin.talkback        # TalkBack screen reader
 com.iqiyi.i18n.tv                         # iQiyi
 org.liskovsoft.androidtv.rukeyboard       # Russian keyboard, unexpected on a stock TV
 
-# --- Batch 2 ---
+# --- Batch 2 (confirmed) ---
 com.smartdevice.dtv.icast                 # screen mirroring from phones (confirmed)
 com.smartdevice.dailymanage               # "Daily Manage" (confirmed)
 com.smartdevice.dailyshortcut             # Daily Manage shortcut (confirmed)
 com.smartdevice.recommendation            # home screen recommendations (confirmed)
 com.smartdevice.recordactivation          # activation and usage reporting (confirmed)
 com.Smartdevice.emanual                   # on-screen manual (confirmed)
-com.mediatek.miracast                     # Miracast screen mirroring (not yet confirmed in pm list packages -d)
-org.obs.mhegservice                       # UK broadcast extras, MHEG (not yet confirmed)
-
-# --- Batch 3 ---
-com.smartdevice.myapp                     # "Daily Key" (not yet confirmed)
+com.mediatek.miracast                     # Miracast screen mirroring (confirmed)
+org.obs.mhegservice                       # UK broadcast extras, MHEG (confirmed)
