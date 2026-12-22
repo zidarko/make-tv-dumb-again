@@ -35,6 +35,79 @@ ro.build.display.id: QTG3.200305.006.4322
 ro.build.fingerprint: Xiaomi/tarzan/tarzan:10/QTG3.200305.006/4322:user/release-keys
 ```
 
+## Hardware
+
+What the TV reports about itself (measured after the debloat), next to Xiaomi's
+[spec page](https://www.mi.com/global/product/mi-tv-q1-75/specs/):
+
+| | Reported by the TV | Xiaomi's spec page |
+| --- | --- | --- |
+| SoC | `m7632` | MediaTek MT9611 |
+| CPU | 4 cores, CPU part `0xd05` (Cortex-A55), up to 1.5 GHz | Quad-core, up to 1.5GHz |
+| GPU | Mali-G52 | Mali G52 MP2 |
+| RAM | 1,841,816 kB total (about 1.76 GiB), 952,052 kB available, plus about 400 MB swap | 2GB |
+| Storage | `/data` 11G, 2.8G used, 8.2G free; Android reports 16 GB in total | 32GB |
+| Kernel | Linux 4.19.79+, 32-bit (`armv7l`, `armeabi-v7a`) | |
+
+The storage doesn't add up: all mounted partitions together come to about 13 GiB, and Android reports
+16 GB, against the advertised 32 GB. Where the rest is isn't confirmed. One theory, not verified yet: there may be
+two 16 GB chips, with the second used as a backup or spare. `/proc/partitions` and `/sys/block/mmcblk0/size`
+would show the real size, but both return "Permission denied" without root.
+
+```
+> adb shell '
+echo "== SoC"; getprop ro.board.platform; getprop ro.hardware; getprop ro.product.cpu.abi
+echo "== CPU"; echo "cores: $(grep -c ^processor /proc/cpuinfo)"; grep -E "Hardware|CPU part" /proc/cpuinfo | sort | uniq -c
+echo "max kHz: $(cat /sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq 2>/dev/null)"
+echo "== GPU"; dumpsys SurfaceFlinger | grep GLES
+echo "== RAM"; grep -E "MemTotal|MemAvailable|SwapTotal" /proc/meminfo
+echo "== Storage"; df -h /data
+'
+== SoC
+m7632
+m7632
+armeabi-v7a
+== CPU
+cores: 4
+      4 CPU part	: 0xd05
+      2 Hardware	: m7632
+max kHz: 1500000
+== GPU
+GLES: ARM, Mali-G52, OpenGL ES 3.2 v1.r21p0-01rel0.Bifrost-20210708.87ac123
+== RAM
+MemTotal:        1841816 kB
+MemAvailable:     952052 kB
+SwapTotal:        409596 kB
+== Storage
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/block/mmcblk0p36  11G  2.8G  8.2G  26% /data
+> adb shell uname -a
+Linux localhost 4.19.79+ #1 SMP PREEMPT Wed Apr 20 03:27:50 CST 2022 armv7l
+```
+
+```
+> adb shell 'dumpsys mount | grep -i "total size"; cat /sys/block/mmcblk0/size; df -h'
+Internal storage (null) total size: 16000000000 (16777216000000000 MiB)
+cat: /sys/block/mmcblk0/size: Permission denied
+Filesystem            Size  Used Avail Use% Mounted on
+tmpfs                 899M  632K  899M   1% /dev
+tmpfs                 899M     0  899M   0% /mnt
+tmpfs                 899M     0  899M   0% /apex
+/dev/block/dm-2       1.5G  1.5G     0 100% /
+/dev/block/dm-3       212M  211M     0 100% /vendor
+/dev/block/mmcblk0p29 4.2M   28K  4.0M   1% /oem
+/dev/block/mmcblk0p31  90M   80K   87M   1% /cache
+/dev/block/mmcblk0p33 928K   72K  756K   9% /factory
+/dev/block/mmcblk0p7  153M   56M   94M  38% /vendor/tvconfig
+/dev/block/mmcblk0p4   59M  2.4M   55M   5% /vendor/tvcertificate
+/dev/block/mmcblk0p36  11G  2.8G  8.2G  26% /data
+/dev/block/mmcblk0p22 144M  2.5M  138M   2% /data/vendor/3rd_rw
+tmpfs                 899M  220K  899M   1% /data/vendor/tmp
+/data/media            11G  2.8G  8.2G  26% /storage/emulated
+> adb shell 'grep -E "mmcblk0$" /proc/partitions'
+grep: /proc/partitions: Permission denied
+```
+
 ## Enable Developer mode
 
 Press the build number 7 times to unlock the Developer menu.
