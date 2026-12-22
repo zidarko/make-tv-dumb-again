@@ -5,7 +5,6 @@ com.mitv.tvhome.atv                   # PatchWall, Xiaomi's home screen. Test th
 com.mitv.dream                        # Xiaomi screensaver / Mi Wallpaper (unconfirmed)
 com.mitv.milinkservice                # Xiaomi casting service
 com.xiaomi.floatingframe              # Xiaomi floating window overlay. Test like PatchWall.
-com.google.android.katniss            # Google voice search (~130 MB). Kills the remote's mic button.
 com.google.android.apps.mediashell    # Chromecast built-in. Only if you never cast.
 com.google.android.marvin.talkback    # TalkBack screen reader. Only if nobody needs it.
 com.google.android.backdrop           # Google ambient mode / photo frame screensaver

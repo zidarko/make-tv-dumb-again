@@ -1,5 +1,6 @@
-# Apps that were disabled by mistake and brought back because they're in use.
+# Apps to keep: some were disabled by mistake and brought back because they're in use, others were never disabled.
 # Restore with: scripts/restore.sh packages/xiaomi-mitv-mooq1
 com.spotify.tv.android                # Spotify
 com.google.android.youtube.tvmusic    # YouTube Music
 com.hbo.asia.androidtv                # HBO GO (Asia; the package name differs by region)
+com.google.android.katniss            # Google voice search: kept so the remote's mic button works if someone wants it
