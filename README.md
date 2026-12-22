@@ -63,6 +63,28 @@ The chip's real size is still unconfirmed, because the unmounted partitions can'
 adb shell 'ls /sys/block; ls /dev/block'
 ```
 
+The partition names, from `/dev/block/by-name` (the same list also appears under `/dev/block/platform/mstar_mci.0/by-name`):
+
+```bash
+adb shell 'ls -l /dev/block/by-name/ /dev/block/platform/*/by-name/ 2>&1'
+```
+
+```
+p1  MBOOT           p2  MPOOL           p3  vbmeta          p4  tvcertificate
+p5  ciplus          p6  eeprom_a        p7  tvconfig        p8  misc
+p9  recovery        p10 boot            p11 optee           p12 armfw
+p13 RTPM            p14 dtb             p15 dtbo            p16 metadata
+p17 frc             p18 MBOOTBAK        p19 linux_rootfs_a  p20 basic_a
+p21 3rd_a           p22 3rd_rw          p23 vbmeta_a        p24 dvbsdb_a
+p25 cha             p26 chb             p27 upgrade         p28 schedpvr
+p29 oem             p30 super           p31 cache           p32 tvservice
+p33 factory_a       p34 vbmeta_system   p35 ipanic          p36 userdata
+```
+
+`MBOOTBAK` looks, by its name, like a backup of the bootloader (`MBOOT`), and there's a `recovery` partition.
+Several names end in `_a` but none in `_b`, and there's only one `super` partition, so no full spare copy of the system shows up.
+That makes a single 16 GB chip the likeliest reading, but it stays unconfirmed until the partition sizes can be read, which needs root.
+
 ```
 > adb shell '
 echo "== SoC"; getprop ro.board.platform; getprop ro.hardware; getprop ro.product.cpu.abi
