@@ -54,6 +54,15 @@ The storage doesn't add up: all mounted partitions together come to about 13 GiB
 two 16 GB chips, with the second used as a backup or spare. `/proc/partitions` and `/sys/block/mmcblk0/size`
 would show the real size, but both return "Permission denied" without root.
 
+Listing the block devices shows a single eMMC device, `mmcblk0`, with 36 partitions (`mmcblk0p1` to `mmcblk0p36`)
+plus `mmcblk0boot0` and `mmcblk0boot1`, the chip's own boot areas. There's no `mmcblk1` or any other storage device,
+so what Android can see doesn't support the two-chip theory, though a chip hidden from Android can't be ruled out.
+The chip's real size is still unconfirmed, because the unmounted partitions can't be sized without root.
+
+```bash
+adb shell 'ls /sys/block; ls /dev/block'
+```
+
 ```
 > adb shell '
 echo "== SoC"; getprop ro.board.platform; getprop ro.hardware; getprop ro.product.cpu.abi
