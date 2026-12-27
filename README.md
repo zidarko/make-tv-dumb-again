@@ -602,6 +602,23 @@ It prints the package in the foreground. To find an app by name among installed 
 adb shell pm list packages -u | grep -i <name>
 ```
 
+## Sign out of Netflix (or reset any app)
+
+Netflix on the Xiaomi offers no sign-out or uninstall. Instead of reinstalling it, wipe its data over ADB,
+which should bring it back to a fresh state:
+
+```bash
+adb connect <tv-ip>:5555
+adb -s <tv-ip>:5555 shell pm clear com.netflix.ninja
+```
+
+It prints `Success` (tested on the Xiaomi, December 2026; not tried on the Prism+ yet). This deletes all of the app's
+local data, so any downloads and settings go too. The same command resets any other app by its package name.
+
+Netflix's [help page](https://help.netflix.com/en/node/40719) also gives a remote-only way, untested here:
+with Netflix open, press Up, Up, Down, Down, Left, Right, Left, Right, Up, Up, Up, Up, then choose
+Sign out, Start Over, Reset or Deactivate.
+
 ## Results
 
 After disabling the 21 packages, `dumpsys meminfo` no longer lists the Xiaomi analytics, update service,
