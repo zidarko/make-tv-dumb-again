@@ -613,7 +613,7 @@ adb -s <tv-ip>:5555 shell pm clear com.netflix.ninja
 ```
 
 It prints `Success` (tested on the Xiaomi, December 2026; not tried on the Prism+ yet). This deletes all of the app's
-local data, so any downloads and settings go too. The same command resets any other app by its package name.
+local data, sign-in and settings included. The same command resets any other app by its package name.
 
 Netflix's [help page](https://help.netflix.com/en/node/40719) also gives a remote-only way, untested here:
 with Netflix open, press Up, Up, Down, Down, Left, Right, Left, Right, Up, Up, Up, Up, then choose
