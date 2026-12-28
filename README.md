@@ -612,8 +612,16 @@ adb connect <tv-ip>:5555
 adb -s <tv-ip>:5555 shell pm clear com.netflix.ninja
 ```
 
-It prints `Success` (tested on the Xiaomi, December 2026; not tried on the Prism+ yet). This deletes all of the app's
-local data, sign-in and settings included. The same command resets any other app by its package name.
+It prints `Success`. This deletes all of the app's local data, sign-in and settings included, so the app starts
+at its sign-in screen again. The same command resets any other app by its package name, for example Disney+:
+
+```bash
+adb shell pm clear com.disney.disneyplus
+```
+
+Used in December 2026 on the Xiaomi for Netflix, and on the Prism+ for both Netflix and Disney+, signing in again with
+different credentials afterwards. On the Prism+, connect to its Wireless debugging port instead of 5555
+(see [Prism+ 4K TV](#prism-4k-tv)); the port changes, so check it on the TV first.
 
 Netflix's [help page](https://help.netflix.com/en/node/40719) also gives a remote-only way, untested here:
 with Netflix open, press Up, Up, Down, Down, Left, Right, Left, Right, Up, Up, Up, Up, then choose
